@@ -1,9 +1,12 @@
+using PersonApi.Configurations;
 using PersonApi.Services;
 using PersonApi.Services.Impl;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddDatabaseConfig(builder.Configuration);
 
 builder.Services.AddControllers();
 
