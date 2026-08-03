@@ -10,7 +10,7 @@ namespace PersonApi.Model
         [Key] // indica que é chave primária
         [Column("id")] // nome da coluna
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)] // auto incremental
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Required] // indica que não pode ser nulo
         [Column("first_name", TypeName = "varchar(80)")]
