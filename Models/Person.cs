@@ -15,21 +15,21 @@ namespace PersonApi.Model
         [Required] // indica que não pode ser nulo
         [Column("first_name", TypeName = "varchar(80)")]
         [MaxLength(80)] // indica a quantidade máxima de caracteres
-        public string FirstName { get; set; }
+        public required string FirstName { get; set; }
 
         [Required]
         [Column("last_name", TypeName = "varchar(80)")]
         [MaxLength(80)]
-        public string LastName { get; set; }
+        public required string LastName { get; set; }
 
         [Required]
         [Column("address", TypeName = "varchar(100)")]
         [MaxLength(100)]
-        public string Address { get; set; }
+        public required string Address { get; set; }
 
         [Required]
         [Column("gender", TypeName = "varchar(6)")]
         [MaxLength(6)]
-        public string Gender { get; set; }
+        public required string Gender { get; set; }
     }
 }

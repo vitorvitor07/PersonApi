@@ -1,8 +1,10 @@
-﻿using PersonApi.Model;
+﻿using Microsoft.EntityFrameworkCore;
+using PersonApi.Model;
+using PersonApi.Model.Context;
 
 namespace PersonApi.Services.Impl
 {
-    public class PersonServicesImpl : IPersonServices
+    public class PersonServicesImpl(MSSQLContext _context) : IPersonServices
     {
         public Person FindById(long id)
         {
@@ -11,12 +13,7 @@ namespace PersonApi.Services.Impl
         }
         public List<Person> FindAll()
         {
-            List<Person> persons = new List<Person>();
-            for (int i = 0; i < 8; i++)
-            {
-                persons.Add(MockPerson(i));
-            }
-            return persons;
+            return _context.Person.ToList();
         }
 
         public Person Create(Person person)
